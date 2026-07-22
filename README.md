@@ -1,4 +1,11 @@
 # sfeir-ai-openclaw
+## KEY
+### Claude 
+https://platform.claude.com/docs/en/get-api-key
+### Gemini
+https://ai.google.dev/gemini-api/docs/api-key
+### BRAVE API KEY 
+https://app.tavily.com/home
 
 ## Setup
 ```console
@@ -7,6 +14,8 @@ chown -R 775 ./openclaw
 cp .env.exemple .env
 
 nano .env
+
+
 
 docker compose run --rm openclaw-gateway openclaw onboard
 
@@ -18,6 +27,8 @@ docker compose up -d
 ## view logs
 ```console
 docker compose logs -f openclaw-gateway
+
+docker compose exec openclaw-gateway openclaw gateway status
 ```
 http://localhost:18789/#token=${OPENCLAW_GATEWAY_TOKEN}
 
@@ -29,6 +40,10 @@ docker exec -it openclaw-gateway openclaw chat
 ### connecter à google chat ou telegram
 
 
+
+## Agents
+### Add agents
+docker exec -it openclaw-gateway openclaw agents add agent_name
 
 ## Subject
 ### Delivery
@@ -70,3 +85,24 @@ Agent Vérificateur: croise les informations des CV avec Linkedin, portfolio …
 Outils: Recherche web, Dossier CV
 Agent Intervieweur: Génère des questions et prépare l’entretien 
 Outils: Google Docs
+
+
+## Troobleshooting
+### http://localhost:18789/ innaccessible 
+vérifier openclaw.json     "bind": "lan",
+
+ "gateway": {
+    "mode": "local",
+    "auth": {
+      "mode": "token",
+      "token": "your-generated-secure-token-here"
+    },
+    "port": 18789,
+    "bind": "lan",
+    "tailscale": {
+      "mode": "off",
+      "resetOnExit": false
+    },
+    "controlUi": {
+      "allowInsecureAuth": true
+    },
