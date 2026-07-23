@@ -1,5 +1,3 @@
-version: '3.8'
-
 services:
   openclaw-gateway:
     image: ghcr.io/openclaw/openclaw:latest
@@ -8,7 +6,7 @@ services:
     
     # Enforce non-root user execution
     user: "${PUID:-1000}:${PGID:-1000}"
-    
+    #user: "0:0"
     # Security Hardening
     security_opt:
       - no-new-privileges:true
@@ -27,6 +25,7 @@ services:
       - ANTHROPIC_API_KEY=${ANTHROPIC_API_KEY}
       - BRAVE_API_KEY=${BRAVE_API_KEY}
       - GEMINI_API_KEY=${GEMINI_API_KEY}
+      - GITHUB_TOKEN=${GITHUB_TOKEN}
       - TERM=xterm-256color
       - OPENCLAW_GATEWAY_CONTROL_UI_ALLOWED_ORIGINS=*
 

@@ -21,6 +21,8 @@ docker compose run --rm openclaw-gateway openclaw onboard
 
 docker compose up -d
 
+
+docker exec -it openclaw-gateway node dist/index.js onboard 
 ```
 
 
@@ -106,3 +108,23 @@ vérifier openclaw.json     "bind": "lan",
     "controlUi": {
       "allowInsecureAuth": true
     },
+
+    chmod -R 700 openclaw/
+
+    docker exec -it openclaw-gateway chmod -R 700 /home/node/.openclaw
+    docker exec -it openclaw-gateway chmod -R 700 /home/node/.openclaw/agents/main/agent
+
+     docker exec -it openclaw-gateway openclaw doctor --fix
+
+     
+     icacls "D:\projets\sfeir-openclaw\openclaw" /reset /T
+     takeown /F "D:\projets\sfeir-openclaw\openclaw" /R /A /D Y
+icacls "D:\projets\sfeir-openclaw\openclaw" /inheritance:r /T
+icacls "D:\projets\sfeir-openclaw\openclaw" /grant:r "%USERNAME%":(OI)(CI)F /T
+
+
+si ca marche toujours pas utiliser les volumes
+docker volume rm sfeir-openclaw_openclaw_config
+
+docker cp openclaw-gateway:/home/node/.openclaw/openclaw.json ./openclaw.json
+docker cp ./openclaw.json openclaw-gateway:/home/node/.openclaw/openclaw.json
